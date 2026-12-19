@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d18;color:#eef5ff;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;flex-direction:column;
+}
+header{
+ padding:20px;display:flex;align-items:center;
+ border-bottom:1px solid #26344b;
+ background:#101827;
+}
+.logo{
+ width:43px;height:43px;border-radius:14px;
+ background:linear-gradient(135deg,#54d5ff,#8171ff);
+ display:grid;place-items:center;color:#07111e;
+ font-size:25px;font-weight:bold;margin-right:12px;
+}
+.brand{font-size:20px;font-weight:bold;letter-spacing:2px}
+.brand span{color:#54caff}
+.status{margin-left:auto;color:#7bdcff;font-size:12px}
+main{
+ flex:1;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;padding:25px 15px;
+}
+h1{font-size:38px;text-align:center}
+h1 span{color:#54caff}
+.subtitle{color:#91a1b9;text-align:center}
+.chat{
+ width:100%;max-width:650px;margin-top:30px;
+ background:#101827;border:1px solid #26344b;
+ border-radius:20px;padding:18px;
+}
+#messages{
+ height:300px;overflow-y:auto;
+ display:flex;flex-direction:column;gap:12px;
+}
+.msg{padding:12px 15px;border-radius:14px;max-width:90%;line-height:1.5}
+.user{background:#315b91;align-self:flex-end}
+.bot{background:#1b2b40;align-self:flex-start}
+.input-area{display:flex;gap:8px;margin-top:15px}
+input{
+ flex:1;min-width:0;padding:14px;border-radius:12px;
+ border:1px solid #30435c;background:#090d18;color:white;
+ outline:none;
+}
+button{
+ padding:13px 18px;border:0;border-radius:12px;
+ background:#54caff;color:#07111e;font-weight:bold;
+ cursor:pointer;
+}
+footer{text-align:center;padding:18px;color:#63748c;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">N</div>
+ <div class="brand">NEXORA <span>AI</span></div>
+ <div class="status">● SÜRÜM 1.0</div>
+</header>
+
+<main>
+ <h1>Merhaba, ben <span>NEXORA</span>.</h1>
+ <p class="subtitle">Yeni nesil yapay zekâ projesine hoş geldin.</p>
+
+ <div class="chat">
+  <div id="messages">
+   <div class="msg bot">
+    Merhaba! Ben NEXORA. Henüz geliştirilme aşamasındayım. 🚀
+   </div>
+  </div>
+
+  <div class="input-area">
+   <input id="message" placeholder="NEXORA'ya mesaj yaz...">
+   <button onclick="sendMessage()">Gönder</button>
+  </div>
+ </div>
+</main>
+
+<footer>NEXORA AI · Kendi yapay zekâ projemiz</footer>
+
+<script>
+function sendMessage(){
+ const input=document.getElementById("message");
+ const text=input.value.trim();
+ if(!text)return;
+
+ const messages=document.getElementById("messages");
+
+ const user=document.createElement("div");
+ user.className="msg user";
+ user.textContent=text;
+ messages.appendChild(user);
+
+ input.value="";
+
+ const bot=document.createElement("div");
+ bot.className="msg bot";
+ bot.textContent="Mesajını aldım! Henüz kendi dil modelim eğitiliyor. 🧠";
+ messages.appendChild(bot);
+
+ messages.scrollTop=messages.scrollHeight;
+}
+
+document.getElementById("message").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+</script>
+
+</body>
+</html>
